@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CN · mensageiro</title>
+<meta name="description" content="CN é um mensageiro para conversar por texto, áudio e foto, com as mensagens chegando no aparelho da outra pessoa.">
+<meta name="theme-color" content="#0A2B6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CN">
+<meta property="og:title" content="CN · mensageiro">
+<meta property="og:description" content="Converse por texto, áudio e foto, com as mensagens chegando no aparelho da outra pessoa.">
+<meta property="og:image" content="/public/mensageiro/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="/_assets/fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- entrada -->
+  <section class="tela tela--ativa" id="tela-login">
+    <div class="login">
+      <div class="login-selo">
+        <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+          <g transform="translate(106 106) scale(12.5)" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2 15 22 11 13 2 9Z"/>
+            <path d="M22 2 11 13"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="login-titulo">CN</h1>
+      <p class="login-sub">Converse por texto, áudio e foto.</p>
+
+      <div class="login-abas" role="tablist">
+        <button class="login-aba is-ativa" id="aba-entrar" type="button" role="tab">Entrar</button>
+        <button class="login-aba" id="aba-criar" type="button" role="tab">Criar conta</button>
+      </div>
+
+      <div class="login-form" id="form-login">
+        <div class="login-campo oculto" id="campo-nome">
+          <label for="login-nome">Seu nome</label>
+          <input type="text" id="login-nome" placeholder="Como você quer aparecer" autocomplete="name">
+        </div>
+        <div class="login-campo">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="voce@exemplo.com" autocomplete="email" required>
+        </div>
+        <div class="login-campo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" placeholder="Pelo menos 6 caracteres" autocomplete="current-password" required minlength="6">
+        </div>
+        <p class="login-erro oculto" id="login-erro"></p>
+        <button class="login-enviar" id="btn-login" type="button">Entrar</button>
+      </div>
+
+      <p class="login-pe">Suas conversas ficam no servidor do CN, não só neste aparelho.</p>
+    </div>
+  </section>
+
+  <!-- lista de conversas -->
+  <section class="tela" id="tela-lista">
+    <header class="topo">
+      <div class="topo-linha">
+        <div class="marca">
+          <div class="marca-selo">CN</div>
+          <div class="marca-txt">
+            <b>CN</b>
+            <span id="marca-sub">Suas conversas</span>
+          </div>
+        </div>
+        <div class="topo-acoes">
+          <button class="icone-btn" id="btn-ajustes" type="button" aria-label="Ajustes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="busca" placeholder="Buscar conversa" autocomplete="off" aria-label="Buscar conversa">
+      </div>
+    </header>
+
+    <div class="lista" id="lista"></div>
+
+    <button class="fab" id="btn-nova" type="button" aria-label="Nova conversa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/><path d="M12 8.5v6M9 11.5h6"/></svg>
+    </button>
+  </section>
+
+  <!-- conversa -->
+  <section class="tela" id="tela-conversa">
+    <header class="chat-topo">
+      <button class="icone-btn" id="btn-voltar" type="button" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="chat-quem" id="btn-perfil" type="button" style="display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:0">
+        <span id="chat-avatar"></span>
+        <span style="min-width:0;text-align:left">
+          <b id="chat-nome">Conversa</b>
+          <span id="chat-sobre">no CN</span>
+        </span>
+      </button>
+    </header>
+
+    <div class="mensagens" id="mensagens"></div>
+
+    <div class="emoji-painel oculto" id="emoji-painel"></div>
+
+    <div class="composer" id="composer">
+      <button class="mini-btn" id="btn-emoji" type="button" aria-label="Emoji">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+      </button>
+      <div class="composer-campo">
+        <textarea id="campo-texto" rows="1" placeholder="Mensagem" aria-label="Mensagem"></textarea>
+        <button class="mini-btn" id="btn-anexo" type="button" aria-label="Anexar foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.4 8.4a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+        </button>
+      </div>
+      <button class="mini-btn" id="btn-mic" type="button" aria-label="Gravar áudio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
+      </button>
+      <button class="enviar" id="btn-enviar" type="button" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-8.4L3.4 3.6 3.4 10l12 2-12 2z"/></svg>
+      </button>
+    </div>
+
+    <div class="gravando oculto" id="gravando">
+      <span class="gravando-ponto"></span>
+      <span class="gravando-tempo" id="gravando-tempo">0:00</span>
+      <span class="gravando-txt">Gravando áudio</span>
+      <div class="gravando-acoes">
+        <button class="btn-texto" id="btn-cancelar-audio" type="button">Cancelar</button>
+        <button class="btn-texto btn-texto--forte" id="btn-enviar-audio" type="button">Enviar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- perfil do contato -->
+  <section class="folha" id="folha-perfil">
+    <header class="folha-topo">
+      <button class="icone-btn" data-fechar="folha-perfil" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <b>Perfil do contato</b>
+    </header>
+    <div class="perfil-capa">
+      <div id="perfil-avatar"></div>
+      <h2 id="perfil-nome">Contato</h2>
+      <p id="perfil-sobre">No CN</p>
+    </div>
+    <div class="folha-corpo">
+      <div class="bloco">
+        <h3>Sobre a conversa</h3>
+        <div id="perfil-info"></div>
+      </div>
+      <div class="aviso">
+        <b>Mensagens no servidor</b>
+        O que você envia chega no aparelho da outra pessoa em tempo real e fica guardado no servidor do CN.
+      </div>
+    </div>
+  </section>
+
+  <!-- ajustes -->
+  <section class="folha" id="folha-ajustes">
+    <header class="folha-topo">
+      <button class="icone-btn" data-fechar="folha-ajustes" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <b>Ajustes</b>
+    </header>
+    <div class="folha-corpo">
+      <div class="campo">
+        <label for="ajuste-nome">Seu nome</label>
+        <input type="text" id="ajuste-nome" placeholder="Como você quer aparecer" autocomplete="name">
+      </div>
+      <button class="linha-acao" id="btn-salvar-nome" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        Salvar nome
+      </button>
+
+      <div class="bloco" style="margin-top:18px">
+        <h3>Sua conta</h3>
+        <div id="ajuste-conta"></div>
+      </div>
+
+      <button class="linha-acao" id="btn-notificacao" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span id="notificacao-txt">Ativar notificações</span>
+      </button>
+
+      <button class="linha-acao linha-acao--perigo" id="btn-sair" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Sair da conta
+      </button>
+      <p style="text-align:center;font-size:12px;color:var(--texto-3);margin:18px 0 0">CN · versão 2.0</p>
+    </div>
+  </section>
+
+  <!-- nova conversa -->
+  <section class="folha" id="folha-nova">
+    <header class="folha-topo">
+      <button class="icone-btn" data-fechar="folha-nova" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <b>Nova conversa</b>
+    </header>
+    <div class="folha-corpo">
+      <div class="campo">
+        <label for="novo-email">E-mail da pessoa</label>
+        <input type="email" id="novo-email" placeholder="pessoa@exemplo.com" autocomplete="off">
+      </div>
+      <button class="linha-acao" id="btn-criar-contato" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Começar conversa
+      </button>
+      <div class="aviso" style="margin-top:18px">
+        <b>Como funciona</b>
+        A pessoa precisa ter conta no CN com esse e-mail. Digite o e-mail dela e a conversa abre na hora.
+      </div>
+    </div>
+  </section>
+
+  <div class="brinde" id="brinde"></div>
+  <input type="file" id="arquivo" accept="image/*" class="oculto" aria-label="Escolher foto">
+</div>
+
+<script>
+window.CN_CONFIG = {
+  apiKey: "AIzaSyDW4zeNPs6G4v57CH0JrLeG6eHI7-jQuKU",
+  authDomain: "cn-mensageiro.firebaseapp.com",
+  projectId: "cn-mensageiro",
+  storageBucket: "cn-mensageiro.firebasestorage.app",
+  messagingSenderId: "649970579775",
+  appId: "1:649970579775:web:2166b974ef8aab8e0abb8a"
+};
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

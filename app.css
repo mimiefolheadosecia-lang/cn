@@ -495,3 +495,6 @@ input,textarea{font:inherit;color:inherit}
 .linha-info:last-child{border-bottom:0}
 .linha-info span{color:var(--texto-2)}
 .linha-info b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+
+/* entrada: a lista de conversas nao pode cobrir a tela de login */
+#tela-login.tela--ativa ~ #tela-lista.tela--sai{transform:translateX(100%)}

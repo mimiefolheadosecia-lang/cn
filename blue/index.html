@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b63d6">
+<meta name="description" content="CN Blue chat">
+<title>CN Blue chat</title>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="marca">CN Blue chat</div>
+<select id="lang" aria-label="Idioma"></select>
+<div class="sub" data-t="di"></div>
+</header>
+
+<section id="entrada">
+<label data-t="n"></label>
+<input id="nome" type="text" data-tp="nm" autocomplete="name" maxlength="24">
+<label data-t="c"></label>
+<input id="codigo" type="text" data-tp="cd" autocomplete="off" maxlength="7">
+<div class="linha"><button id="bCriar" class="pri" data-t="cr"></button></div>
+<div class="linha"><button id="bEntrar" class="pri" data-t="en"></button></div>
+<div id="linkbox" style="display:none">
+<div data-t="li"></div>
+<div class="link"><span id="link"></span><button id="bCopiar" data-t="cp"></button></div>
+</div>
+<div class="sub" style="text-align:center;margin-top:14px"><a href="intl.html" data-t="it" style="color:#0b63d6"></a></div>
+</section>
+
+<section id="sala" style="display:none">
+<div id="status" class="cn"></div>
+<div id="msgs"></div>
+<div id="barra">
+<button id="bFoto" data-tt="fo">&#128247;</button>
+<button id="bArq" data-tt="ar">&#128206;</button>
+<button id="bLoc" data-tt="lo">&#128205;</button>
+<input id="txt" type="text" data-tp="ms" autocomplete="off">
+<button id="bEnv" data-tt="ms">&#10148;</button>
+<button id="bCham" data-tt="ch">&#128222;</button>
+</div>
+<input id="fFoto" type="file" accept="image/*" style="display:none">
+<input id="fArq" type="file" style="display:none">
+</section>
+</div>
+
+<div id="chamada" style="display:none">
+<div class="quem" id="chamadaQuem"></div>
+<div class="btns">
+<button id="bAceitar" class="ok" data-t="ac" style="display:none"></button>
+<button id="bRecusar" class="no" data-t="fi"></button>
+</div>
+<audio id="audioRemoto" autoplay></audio>
+</div>
+
+<script src="b.js"></script>
+<script src="a.js"></script>
+<script src="c.js"></script>
+<script src="d.js"></script>
+<script src="e.js"></script>
+<script src="f.js"></script>
+<script src="g.js"></script>
+</body>
+</html>

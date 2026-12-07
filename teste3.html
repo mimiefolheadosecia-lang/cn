@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mqtt3</title></head>
+<body><pre id="o">inicio</pre>
+<script>
+var o=document.getElementById("o");
+function log(){o.textContent+="\n"+Array.prototype.join.call(arguments," ");}
+function enc(n){var a=[];do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=128;a.push(d);}while(n>0);return a;}
+function str(s){var b=new TextEncoder().encode(s);return [b.length>>8,b.length&255].concat(Array.from(b));}
+function pkt(b){return new Uint8Array(b);}
+function tryBroker(url,label,sub){
+ return new Promise(function(res){
+  var done=false, ws, t=setTimeout(function(){if(!done){done=true;try{ws.close();}catch(e){}res(label+" TIMEOUT");}},10000);
+  try{ws=sub?new WebSocket(url,sub):new WebSocket(url);}catch(e){clearTimeout(t);return res(label+" ERRO "+e.message);}
+  ws.binaryType="arraybuffer";
+  var topic="bluechat/teste/"+Math.random().toString(36).slice(2,8);
+  ws.onopen=function(){
+   var cid="t"+Math.random().toString(36).slice(2,10);
+   ws.send(pkt([0x10].concat(enc(10+2+cid.length),str("MQTT"),[4,2,0,60],str(cid))));
+  };
+  ws.onmessage=function(ev){
+   var d=new Uint8Array(ev.data), type=d[0]>>4;
+   if(type===2){
+    ws.send(pkt([0x82].concat(enc(5+topic.length),[0,1],str(topic),[0])));
+   } else if(type===9){
+    var pl=Array.from(new TextEncoder().encode("oi"));
+    ws.send(pkt([0x30].concat(enc(2+topic.length+pl.length),str(topic),pl)));
+   } else if(type===3){
+    if(!done){done=true;clearTimeout(t);try{ws.close();}catch(e){}res(label+" OK");}
+   }
+  };
+  ws.onerror=function(){if(!done){done=true;clearTimeout(t);res(label+" ERRO");}};
+  ws.onclose=function(e){if(!done){done=true;clearTimeout(t);res(label+" FECHOU "+e.code+" "+(e.reason||""));}};
+ });
+}
+(async function(){
+ log(await tryBroker("wss://ws.postman-echo.com/raw","controle"));
+ log(await tryBroker("wss://broker.emqx.io:8084/mqtt","emqx","mqtt"));
+ log(await tryBroker("wss://test.mosquitto.org:8081/mqtt","mosquitto","mqtt"));
+ log(await tryBroker("wss://broker.hivemq.com:8884/mqtt","hivemq","mqtt"));
+ log("FIM");
+})();
+</script></body></html>

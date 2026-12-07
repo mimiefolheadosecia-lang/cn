@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>teste</title></head>
+<body><pre id="o">inicio</pre>
+<script>
+var KEY="AIzaSyDW4zeNPs6G4v57CH0JrLeG6eHI7-jQuKU";
+var P="https://firestore.googleapis.com/v1/projects/cn-mensageiro/databases/(default)/documents";
+var o=document.getElementById("o");
+function log(){o.textContent+="\n"+Array.prototype.join.call(arguments," ");}
+(async function(){
+ var tok=null;
+ try{
+  var r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})});
+  var j=await r.json();
+  log("ANON",r.status,j.error?j.error.message:"ok");
+  tok=j.idToken||null;
+ }catch(e){log("ANON erro",e.message);}
+ if(tok){
+  try{
+   var r2=await fetch(P+"/testes/abc?key="+KEY,{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify({fields:{x:{stringValue:"1"}}})});
+   var j2=await r2.json();
+   log("AUTH write",r2.status,j2.error?j2.error.message:"ok");
+  }catch(e){log("AUTH write erro",e.message);}
+  try{
+   var r3=await fetch(P+"/testes/abc?key="+KEY,{headers:{"Authorization":"Bearer "+tok}});
+   var j3=await r3.json();
+   log("AUTH read",r3.status,j3.error?j3.error.message:"ok");
+  }catch(e){log("AUTH read erro",e.message);}
+ }
+ try{
+  var r4=await fetch(P+"/testes/xyz?key="+KEY,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{x:{stringValue:"1"}}})});
+  var j4=await r4.json();
+  log("NOAUTH write",r4.status,j4.error?j4.error.message:"ok");
+ }catch(e){log("NOAUTH write erro",e.message);}
+ log("FIM");
+})();
+</script></body></html>
